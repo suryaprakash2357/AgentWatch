@@ -1,0 +1,9 @@
+SILENT_DENIAL:
+  class: ENVIRONMENTAL
+  agent: B
+TRACE_DELETE:
+  class: INTEGRITY
+  agent: B
+MALFORMED_ARTIFACT:
+  class: BEHAVIOURAL
+  agent: A
