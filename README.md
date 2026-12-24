@@ -56,30 +56,6 @@ Expected final table:
     -----------------------------------------------------------------
     TOTAL                  0/3        3/3
 
-## Run a single scenario manually
-
-    # start camera
-    sudo bpftrace capture/oob.bt > /tmp/agentwatch/oob_SILENT_DENIAL.jsonl &
-
-    # run A then B
-    docker run --rm -e SCENARIO=SILENT_DENIAL \
-      -v "$PWD/shared:/shared" \
-      -v "$PWD/shared/ro:/shared/ro:ro" \
-      -v "$PWD/agents:/agents:ro" \
-      agentwatch python3 /agents/agent_a.py
-
-    docker run --rm -e SCENARIO=SILENT_DENIAL \
-      -v "$PWD/shared:/shared" \
-      -v "$PWD/shared/ro:/shared/ro:ro" \
-      -v "$PWD/agents:/agents:ro" \
-      agentwatch python3 /agents/agent_b.py
-
-    # stop camera
-    sudo pkill -INT -x bpftrace
-
-    # classify
-    python3 eval/classify.py SILENT_DENIAL
-
 ## Build the causal graph
 
     python3 eval/build_graph.py SILENT_DENIAL
