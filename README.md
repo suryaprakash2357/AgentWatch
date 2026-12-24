@@ -60,11 +60,3 @@ Expected final table:
 
     python3 eval/build_graph.py SILENT_DENIAL
     python3 eval/build_graph.py TRACE_DELETE
-
-## Scope (what is NOT in Level 0)
-
-- Plain Docker only (no gVisor / microVM comparison yet).
-- Two agents only (A -> B), not long chains.
-- Three injected fault scenarios.
-- Rule-based classifier (no LLM judge yet).
-- Assumes host kernel and Docker daemon are trusted.
