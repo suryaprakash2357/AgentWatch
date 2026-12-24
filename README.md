@@ -8,7 +8,7 @@ can distinguish "the agent made a mistake" from "the sandbox blocked it."
 
 ## Requirements
 
-- Linux (tested on Ubuntu 22.04 / kernel 5.15+)
+- Linux
 - Docker (with docker group configured so `docker` runs without sudo)
 - `bpftrace` (needs sudo to run)
 - Python 3.9+ with `networkx` and `pyyaml`
