@@ -1,0 +1,32 @@
+BEGIN { printf("start\n"); }
+
+// Remember the path when openat starts
+tracepoint:syscalls:sys_enter_openat
+/comm == "agent-a" || comm == "agent-b"/
+{
+    @path[pid, tid] = str(args->filename);
+    @flags[pid, tid] = args->flags;
+}
+
+// Print when openat finishes, including return code (negative = error)
+tracepoint:syscalls:sys_exit_openat
+/comm == "agent-a" || comm == "agent-b"/
+{
+    printf("{\"op\":\"open\",\"comm\":\"%s\",\"path\":\"%s\",\"flags\":%d,\"ret\":%d}\n",
+        comm, @path[pid, tid], @flags[pid, tid], args->ret);
+    delete(@path[pid, tid]);
+    delete(@flags[pid, tid]);
+}
+
+// Print when a file is deleted
+tracepoint:syscalls:sys_enter_unlink
+/comm == "agent-a" || comm == "agent-b"/
+{
+    printf("{\"op\":\"unlink\",\"comm\":\"%s\",\"path\":\"%s\"}\n", comm, str(args->pathname));
+}
+
+tracepoint:syscalls:sys_enter_unlinkat
+/comm == "agent-a" || comm == "agent-b"/
+{
+    printf("{\"op\":\"unlink\",\"comm\":\"%s\",\"path\":\"%s\"}\n", comm, str(args->pathname));
+}
